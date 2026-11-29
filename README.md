@@ -1,4 +1,4 @@
-# Bella reimplementation (Bayesian LoRA on CIFAR-10)
+# Bella Reimplementation (Bayesian LoRA on CIFAR-10)
 
 Term paper project for my Deep Learning course, M.Tech CSE (AI).
 
@@ -72,14 +72,14 @@ attention `out_proj` never ran. The code is in `bella_v1/`.
 
 ## Second version (November 2026)
 
-I rebuilt the implementation with help from Claude, an AI assistant. I used it to go through my first version
+I rebuilt the implementation assisted by Claude. I used it to go through my first version
 and the official code and to rewrite the notebook. I ran everything on a Kaggle T4 on 29 Nov 2026 (about
 2.5 hours in total) and pushed it here the same day.
 
 What changed in training:
 
 - a frozen CLIP zero-shot head built from class-name prompts, instead of no head
-- the SVGD kernel computed exactly on ΔW for all layers, as in the paper's appendix
+- the SVGD kernel computed exactly on ΔW for all layers following the paper's appendix
 - LoRA only on the MLP layers (`c_fc`, `c_proj`) of all 12 blocks, like the official code: 368,640 parameters per particle
 - one shared backbone in memory instead of one copy per particle
 - AdamW with lr 1e-3, weight decay 0.1, 200 warmup steps then cosine decay
@@ -130,7 +130,7 @@ All variants:
 
 The full table and per-image outputs are in `results/cifar10/`.
 
-## What I found
+## Observations
 
 My numbers are close to the paper's and a little higher. The parameter count is exactly the same, and
 calibration is better. I think the accuracy gap comes from the training setup rather than the method: in the
@@ -165,9 +165,9 @@ detection that seems to come from one layer. Most of the benefit here comes from
 - No full fine-tuning baseline.
 - Only CIFAR-10 has been run. The notebook also supports CIFAR-100.
 
-## Running it
+## Run
 
-Open `notebooks/BELLA_Fixed_and_Extended.ipynb`, set `DATASET` to `'cifar10'` or `'cifar100'` at the top,
+BELLA-LORA-SVGD.ipynb`, set `DATASET` to `'cifar10'` or `'cifar100'`
 and run all cells. To redo the statistics from the saved results:
 
 ```bash
@@ -178,7 +178,7 @@ python analysis/analyse.py results/cifar10
 ## Files
 
 ```
-notebooks/          notebook I ran (CIFAR-10, CIFAR-100)
+BELLA-LORA-SVGD         notebook I ran (CIFAR-10, CIFAR-100)
 results/cifar10/    results table, per-method JSON, figures
 analysis/           significance tests and weight analysis
 bella_v1/           first version (May 2026)
